@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmácia Saúde+</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>💊 Farmácia Saúde+</h1>
+    <p>Sistema de gerenciamento de farmácia</p>
+</header>
+
+<nav>
+    <button onclick="mostrarPagina('inicio')">Início</button>
+    <button onclick="mostrarPagina('cadastro')">Cadastrar</button>
+    <button onclick="mostrarPagina('estoque')">Estoque</button>
+    <button onclick="mostrarPagina('vendas')">Vendas</button>
+</nav>
+
+<main>
+    <section id="inicio" class="pagina ativa">
+        <h2>Painel principal</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Medicamentos</h3>
+                <p id="totalProdutos">0</p>
+            </div>
+            <div class="card">
+                <h3>Estoque baixo</h3>
+                <p id="estoqueBaixo">0</p>
+            </div>
+            <div class="card">
+                <h3>Vendas realizadas</h3>
+                <p id="totalVendas">0</p>
+            </div>
+        </div>
+        <h3>Bem-vindo ao sistema Saúde+!</h3>
+        <p>Gerencie seus medicamentos, estoque e vendas em um só lugar.</p>
+    </section>
+
+    <section id="cadastro" class="pagina">
+        <h2>Cadastro de medicamentos</h2>
+
+        <form id="formProduto">
+            <label>Nome do medicamento:</label>
+            <input type="text" id="nome" required>
+
+            <label>Categoria:</label>
+            <input type="text" id="categoria" required>
+
+            <label>Preço (R$):</label>
+            <input type="number" id="preco" min="0.01" step="0.01" required>
+
+            <label>Quantidade em estoque:</label>
+            <input type="number" id="quantidade" min="0" step="1" required>
+
+            <button type="submit">Cadastrar medicamento</button>
+        </form>
+    </section>
+
+    <section id="estoque" class="pagina">
+        <h2>Controle de estoque</h2>
+
+        <input type="text" id="pesquisa"
+               placeholder="Pesquisar medicamento..."
+               oninput="listarProdutos()">
+
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="listaProdutos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="vendas" class="pagina">
+        <h2>Registrar venda</h2>
+
+        <form id="formVenda">
+            <label>Medicamento:</label>
+            <select id="produtoVenda" required>
+                <option value="">Selecione um medicamento</option>
+            </select>
+
+            <label>Quantidade:</label>
+            <input type="number" id="quantidadeVenda"
+                   min="1" step="1" required>
+
+            <button type="submit">Finalizar venda</button>
+        </form>
+
+        <h3>Histórico de vendas</h3>
+        <div id="historico"></div>
+    </section>
+</main>
+
+<footer>
+    <p>Farmácia Saúde+ © 2026 | Sistema de gerenciamento</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
